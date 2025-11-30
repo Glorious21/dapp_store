@@ -8,14 +8,14 @@ module dapp_store::usage_tracker {
     use sui::tx_context::{TxContext, sender};
     use sui::transfer;
 
-    // ==================== Error Codes ====================
+    
     const E_NOT_AUTHORIZED: u64 = 1;
     const E_DAPP_NOT_FOUND: u64 = 2;
     const E_INVALID_RATING: u64 = 3;
     const E_ALREADY_REVIEWED: u64 = 4;
     const E_NO_USAGE_DATA: u64 = 5;
 
-    // ==================== Structs ====================
+    
 
     public struct DAppRepository has key {
         id: UID,
@@ -67,7 +67,7 @@ module dapp_store::usage_tracker {
         developer: address,
     }
 
-    // ==================== Events ====================
+    
 
     public struct DAppRegisteredEvent has copy, drop {
         dapp_id: ID,
@@ -98,7 +98,7 @@ module dapp_store::usage_tracker {
         usage_score: u64,
     }
 
-    // ==================== Init ====================
+    
 
     public fun init(ctx: &mut TxContext) {
         let repository = DAppRepository {
@@ -110,7 +110,7 @@ module dapp_store::usage_tracker {
         transfer::share_object(repository);
     }
 
-    // ==================== Repository Functions ====================
+    
 
     public fun register_dapp(
         repository: &mut DAppRepository,
@@ -156,7 +156,7 @@ module dapp_store::usage_tracker {
         });
     }
 
-    // ==================== Client Side - Connection Tracking ====================
+    
 
     public fun create_connection_tracker(ctx: &mut TxContext) {
         let tracker = ConnectionTracker {
@@ -223,7 +223,7 @@ module dapp_store::usage_tracker {
         usage_stats.total_time_spent = usage_stats.total_time_spent + time_spent_seconds;
     }
 
-    // ==================== Check Usage ====================
+    
 
     fun calculate_usage_score(usage: &UsageStats): u64 {
         let connections = usage.connect_count;
@@ -268,7 +268,7 @@ module dapp_store::usage_tracker {
         });
     }
 
-    // ==================== View Review & Connect ====================
+    
 
     fun calculate_weighted_rating(rating: u8, usage_score: u64): u64 {
         let base = (rating as u64) * 1000;
@@ -340,7 +340,7 @@ module dapp_store::usage_tracker {
         transfer::share_object(review);
     }
 
-    // ==================== View Functions ====================
+    
 
     public fun get_total_connections(repository: &DAppRepository, dapp_id: ID): u64 {
         if (!contains(&repository.dapps, copy dapp_id)) {
